@@ -1,17 +1,26 @@
 # OS & IDE
 .DS_Store
+**/.DS_Store
 .idea/
+**/.idea/
 *.iml
 
 # Java / Maven
 target/
-Emb/target/
-ObjectLibDB/target/
+**/target/
 **/application-local.yml
 
 # Node / Frontend
 node_modules/
-frontend/node_modules/
-frontend/dist/
-mini/vue-element-plus-admin/node_modules/
-mini/vue-element-plus-admin/dist/
+**/node_modules/
+**/dist/
+**/dist-dev/
+**/dist-pro/
+
+# Logs, Data & Local Env
+**/logs/
+*.log
+backend/data/
+backend/.mysql-data/
+.env.local
+.env.*.local
