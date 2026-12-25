@@ -15,8 +15,8 @@ import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.License;
 import org.checkerframework.checker.units.qual.A;
 import org.springframework.beans.factory.annotation.Autowired;
+import com.example.emb.borrow.BorrowStateMachineService;
 import com.example.emb.service.common.CacheInvalidator;
-import org.springframework.test.context.jdbc.Sql;
 import org.springframework.web.bind.annotation.*;
 
 import javax.swing.*;
@@ -43,6 +43,8 @@ public class EquipController {
     UsrtableMapper usrtableMapper;
     @Autowired
     ClassdStutableMapper classdStutableMapper;
+    @Autowired
+    BorrowStateMachineService borrowStateMachineService;
 
     @ApiOperation("获得所有的材料")
     @GetMapping("/getAllEquipment")
@@ -149,21 +151,13 @@ public class EquipController {
     @ApiOperation("同意借出or 拒绝借出 对申请的操作 //0 申请中 1借用中 2 已归还 3拒绝申请")
     @PostMapping("/OperationToBorrow")
     private JsonResult OperationToBorrow(int BorrowId, int isReturned){
-        Browtable browtable = browtableMapper.selectById(BorrowId);
-        int mId =browtable.getMId();
-        browtable.setIsReturned(isReturned);
-        browtableMapper.updateById(browtable);
-        if(isReturned == 1){
-            Mettable mettable = mettableMapper.selectById(mId);
-            mettable.setUsed(mettable.getUsed()+browtable.getBroNum());
-            mettableMapper.updateById(mettable);
+        switch (isReturned) {
+            case 1 -> borrowStateMachineService.approveBorrow(BorrowId);
+            case 2 -> borrowStateMachineService.returnBorrow(BorrowId);
+            case 3 -> borrowStateMachineService.rejectBorrow(BorrowId);
+            case 4 -> borrowStateMachineService.cancelBorrow(BorrowId);
+            default -> throw new IllegalArgumentException("Unsupported borrow target status: " + isReturned);
         }
-        if(isReturned == 2){
-            Mettable mettable = mettableMapper.selectById(mId);
-            mettable.setUsed(mettable.getUsed()-browtable.getBroNum());
-            mettableMapper.updateById(mettable);
-        }
-        cacheInvalidator.evictEquipment();
         return new JsonResult<List<Browtable>>(200);
     }
 

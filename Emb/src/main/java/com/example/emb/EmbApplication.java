@@ -14,8 +14,7 @@ import springfox.documentation.swagger2.configuration.Swagger2DocumentationConfi
 @Configuration
 @EnableScheduling
 @MapperScan("com.example.emb.mapper")
-@SpringBootApplication(exclude = {SecurityAutoConfiguration.class })
-@EnableWebMvc
+@SpringBootApplication
 public class EmbApplication {
 
     public static void main(String[] args) {
