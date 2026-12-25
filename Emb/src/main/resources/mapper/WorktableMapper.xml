@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.emb.mapper.WorktableMapper">
+<!--    <resultMap id="BaseResultMap" type="com.example.emb.entity.Worktable">-->
+<!--        <id column="id" property="id"/>-->
+<!--        <result column="classId" property="classid"/>-->
+<!--        <result column="modifiedTime" property="modifiedTime"/>-->
+<!--        <result column="endTime" property="endTime"/>-->
+<!--        <result column="model" property="model"/>-->
+<!--        <result column="name" property="Workname"/>-->
+<!--        <result column="detail_url" property="detailurl"/>-->
+<!--        <result column="isFinished" property="isFinished"/>-->
+<!--        <result column="isFinal" property="isFinal"/>-->
+<!--        <result column="repeatRate" property="repeatRate"/>-->
+<!--    </resultMap>-->
+
+<!--    <sql id="Base_Column_List">-->
+<!--        id, classId, modifiedTime, endTime, model, name, detail_url, isFinished, isFinal, repeatRate-->
+<!--    </sql>-->
+
+<!--    <select id="selectByEndTimeToday" resultMap="BaseResultMap">-->
+<!--        SELECT-->
+<!--        <include refid="Base_Column_List"/>-->
+<!--        FROM worktable-->
+<!--        WHERE endTime = #{today}-->
+<!--        AND isFinished = 0-->
+<!--    </select>-->
+
+</mapper>

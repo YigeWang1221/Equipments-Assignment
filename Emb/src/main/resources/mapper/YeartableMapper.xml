@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.emb.mapper.YeartableMapper">
+
+    <resultMap id="yearResultMap" type="com.example.emb.entity.Yeartable">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="years" property="years" jdbcType="INTEGER"/>
+    </resultMap>
+
+
+    <select id="selectAllYears" resultType="int" parameterType="map">
+        <!-- 查询所有year的内容，并倒序排序 -->
+        SELECT year
+        FROM yearTable
+        ORDER BY year DESC
+    </select>
+
+</mapper>
